@@ -4,6 +4,8 @@ A complete university Lost & Found Management System built with **Python Flask**
 
 ## Key Features
 
+
+
 - **Student Authentication & Session Security**: Registration, `scrypt`-salted password hashing, CSRF token validation, and role-protected administrator routes.
 - **First-Run Administrator Setup**: Automatic one-time `/admin/setup` route to initialize the campus administrator account (locks automatically once created, with optional `ADMIN_PASSCODE` enforcement).
 - **Lost & Found Reporting with Image Uploads**: Dedicated reporting forms with file-type/size validation (PNG, JPG, JPEG, GIF, WEBP up to 5 MB) and live client-side image previews.
