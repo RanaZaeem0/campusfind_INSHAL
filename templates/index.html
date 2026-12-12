@@ -120,7 +120,7 @@
               <div class="cf-item-thumb">
                 {% if item.image_filename %}
                   <img
-                    src="{{ url_for('static', filename='uploads/' + item.image_filename) }}"
+                    src="{{ url_for('uploaded_file', filename=item.image_filename) }}"
                     alt="{{ item.title }}"
                     onerror="this.classList.add('d-none'); this.nextElementSibling.classList.remove('d-none');"
                   />
@@ -176,7 +176,7 @@
               <div class="cf-item-thumb">
                 {% if item.image_filename %}
                   <img
-                    src="{{ url_for('static', filename='uploads/' + item.image_filename) }}"
+                    src="{{ url_for('uploaded_file', filename=item.image_filename) }}"
                     alt="{{ item.title }}"
                     onerror="this.classList.add('d-none'); this.nextElementSibling.classList.remove('d-none');"
                   />

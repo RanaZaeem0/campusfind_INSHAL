@@ -18,6 +18,7 @@ from flask import (
     redirect,
     render_template,
     request,
+    send_from_directory,
     session,
     url_for,
 )
@@ -29,7 +30,12 @@ from services import ai_matcher, db_service
 load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent
-UPLOAD_FOLDER = BASE_DIR / "static" / "uploads"
+# Serverless platforms (e.g. Vercel) mount the project read-only, so uploads
+# must go to the writable temp directory instead of static/uploads.
+if os.environ.get("VERCEL") or os.environ.get("UPLOAD_DIR"):
+    UPLOAD_FOLDER = Path(os.environ.get("UPLOAD_DIR", "/tmp/uploads"))
+else:
+    UPLOAD_FOLDER = BASE_DIR / "static" / "uploads"
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp"}
 
 app = Flask(__name__)
@@ -41,6 +47,11 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
 db_service.init_db()
+
+
+@app.route("/uploads/<path:filename>")
+def uploaded_file(filename: str):
+    return send_from_directory(app.config["UPLOAD_FOLDER"], filename)
 
 
 def allowed_file(filename: str) -> bool:
