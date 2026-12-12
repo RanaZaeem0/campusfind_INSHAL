@@ -4,12 +4,7 @@
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
-      "includeFiles": [
-        "app.py",
-        "services/**",
-        "templates/**",
-        "static/**"
-      ]
+      "includeFiles": "{app.py,services/**,templates/**,static/**}"
     }
   },
   "rewrites": [
