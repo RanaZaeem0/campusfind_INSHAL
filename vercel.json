@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "installCommand": "echo \"Skipping npm install; this deployment only needs Python requirements.txt\"",
   "functions": {
     "api/index.py": {
       "maxDuration": 60,
